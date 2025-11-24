@@ -1,0 +1,18 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: app-scaler
+spec:
+  scaleTargetRef:
+    apiVersion:    apps/v1           
+    kind:          Deployment
+    name:          app-deployment
+  pollingInterval:  60                                      # How often KEDA checks for triggers or pulls a metric value
+  minReplicaCount:  1                                      
+  maxReplicaCount:  10                                      
+  triggers:
+  - type: prometheus
+    metadata:
+      serverAddress: http://<prometheus-host>:9090
+      query: sum(rate(http_requests_total{deployment="my-deployment"}[1h]))
+      threshold: '0.278'                                     # If this value is exceeded, trigger is activated
