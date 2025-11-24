@@ -73,7 +73,7 @@ spec:
     metadata:
       serverAddress: http://<prometheus-host>:9090
       query: sum(rate(http_requests_total{deployment="my-deployment"}[1h]))
-      threshold: '0.278'                                     # If this value is exceeded, trigger is activated
+      threshold: '0.278'                                     # 0.278 req/s ≈ 1000 requests per hour
 ```
 
 - Create object: `kubectl apply -f scaledobject.yaml`
